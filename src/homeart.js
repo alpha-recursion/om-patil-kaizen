@@ -7,7 +7,7 @@ const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 let selected = Object.hasOwn(choices, saved?.selected) ? saved.selected : 'blossom';
-let tintEnabled = saved?.tintEnabled !== false;
+let tintEnabled = saved?.tintEnabled === true;
 const frames = {};
 for (const id of Object.keys(choices)) {
   const frame = saved?.frames?.[id];

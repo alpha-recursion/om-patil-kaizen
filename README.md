@@ -1,5 +1,11 @@
 # Kaizen
 
+<p align="center">
+  <img src="docs/screenshots/home.png" width="32%" alt="Home: daily habits and streak">
+  <img src="docs/screenshots/focus.png" width="32%" alt="Focus: cassette timer">
+  <img src="docs/screenshots/map.png" width="32%" alt="Offline map of Pune with a ride">
+</p>
+
 A personal habit app for Android: walks and rides on an offline map of Pune, sleep, a camera
 heart check, water and workouts, and a focus timer. Built with Vite and Capacitor; everything
 runs on the phone, with no server and no account.
