@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+
+        </activity>
+
+        <!-- Keeps GPS coming while riding with the screen off (RideService.java). -->
+        <service
+            android:name=".RideService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+
+        <!-- Steps are read from the step counter chip by a quiet 15-minute alarm (StepAlarm.java), which
+             starts again after a restart or an update (StepBoot.java). -->
+        <receiver
+            android:name=".StepAlarm"
+            android:exported="false" />
+        <!-- The focus timer's end alarms (Focus.java). -->
+        <receiver
+            android:name=".FocusReceiver"
+            android:exported="false" />
+        <!-- App blocking during focus: the gentle screen over blocked apps (FocusGuard.java). -->
+        <service
+            android:name=".FocusGuard"
+            android:exported="false"
+            android:label="Kaizen focus guard"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/focus_guard" />
+        </service>
+        <activity
+            android:name=".GuardActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=".guard"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <!-- Focus sounds with the screen locked: a media service, only while they play (FocusSound.java). -->
+        <receiver android:name=".FocusNotification" android:exported="false" />
+        <service
+            android:name=".FocusSound"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
+        <!-- "Start focus" in the quick-settings panel (FocusTile.java). -->
+        <service
+            android:name=".FocusTile"
+            android:exported="true"
+            android:icon="@drawable/ic_focus"
+            android:label="Start focus"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".StepBoot"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- What the phone thinks you're doing; feeling a vehicle starts a trip (Motion.java, AutoRide.java). -->
+        <receiver
+            android:name=".Motion"
+            android:exported="false" />
+        <service
+            android:name=".AutoRide"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+    </application>
+
+    <!-- Permissions -->
+
+    <!-- When the screen went off and on, to guess sleep (StepsPlugin.screenEvents, src/sleep.js);
+         granted over adb: appops set com.ompatil.cityexplorar GET_USAGE_STATS allow -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- GPS mode: the map follows your real position (asked for when the app first needs it). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- A trip starts with the app closed (AutoRide.java). -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <!-- Riding with the screen off: a foreground service with a notification (RideService.java). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Walking: steps from the step counter chip, read every 15 minutes and again after a restart,
+         and the question to run without battery limits. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- The focus timer's end alarm at its exact time (allowed for an app installed outside the Play Store). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
+    <!-- Do Not Disturb during a focus session (Focus.java; granted once over adb). -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- The heart check: fingertip on the camera with the flash on (src/fitness/heart.js). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- A short buzz before turns. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Spoken directions: Android 11+ only lets the app see the text-to-speech engine if asked. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- The apps you can pick to block during focus (FocusPlugin.apps). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <!-- Focus sounds with the screen locked (FocusSound.java). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+</manifest>

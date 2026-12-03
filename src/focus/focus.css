@@ -1,0 +1,85 @@
+#focusTab .sheet-head[hidden] { display:none }
+#focusBody.ft { display:flex; flex-direction:column; gap:0; padding-bottom:var(--s-section); font-variant-numeric:tabular-nums }
+.ft > * { flex-shrink:0 }
+.ft button, .ft input, .ft select { font-family:inherit }
+.ft-top,.ft-modes,.ft-adjust,.ft-controls,.ft-field { display:flex; align-items:center }
+.ft-top { gap:4px }
+.ft-goal { flex:1; margin-right:8px; font-size:var(--t-xs) }
+.ft-goal div { display:flex; justify-content:space-between; gap:4px }
+.ft-goal progress { display:block; width:100%; height:4px; margin:8px 0; appearance:none; background:var(--line); border:0 }
+.ft-goal progress::-webkit-progress-bar { background:var(--line) }
+.ft-goal progress::-webkit-progress-value { background:var(--ink) }
+.ft-icon,.ft-modes button,.ft-link { background:none; color:var(--ink); border:0; min-height:48px; font-size:var(--t-sm) }
+.ft-icon { width:48px; display:grid; place-items:center }
+.ft-icon svg { width:22px;height:22px }
+.ft-modes { margin-top:8px; gap:24px; border-bottom:1px solid var(--line) }
+.ft-modes button { min-width:48px; text-align:left; padding:0; border-bottom:2px solid transparent; color:var(--ink-3) }
+.ft-modes button[aria-pressed=true] { color:var(--ink);border-color:var(--ink) }
+.ft-deck { position:relative; width:min(312px,100%); margin:24px auto 0 }
+.ft-deck .v8-cassette { margin:0 !important }
+@keyframes reelspin { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce){ .v8-cassette .reel { animation:none !important } }
+.ft-clock { margin-top:24px;text-align:center;font-size:clamp(60px,21vw,84px);font-weight:300;letter-spacing:-.04em;line-height:1.05 }
+.ft-range { text-align:center;color:var(--ink-3);font-size:var(--t-sm) }
+.ft-adjust { margin:16px 0 }
+.ft-controls { justify-content:center;gap:16px }
+.ft-pill { background:var(--btn);color:var(--btn-ink);border:0;border-radius:24px;padding:0 32px;min-height:48px;font-size:var(--t-sm) }
+.ft-link { text-decoration:underline;text-underline-offset:4px }
+#focusBody.ft h2 { margin:40px 0 8px;font-size:var(--t-lg);font-weight:400 }
+.ft-field { border-bottom:1px solid var(--line);min-height:60px;gap:16px;justify-content:space-between }
+.ft-field input,.ft-field select { background:var(--surface-2);color:var(--ink);accent-color:var(--ink);border:0;max-width:42%;min-height:44px;padding:4px 8px;font-size:var(--t-sm) }
+.ft-field input[type=number] {width:72px}
+#focusBody.ft .focus-tcard {border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none}
+#focusBody.ft .focus-tcard.on {background:var(--surface-2)}
+#focusBody.ft .focus-add {min-height:48px;text-align:left;border:0;background:none;color:var(--ink);text-decoration:underline}
+.ft-session-date {display:block;color:var(--ink-3);font-size:var(--t-xs)}
+#focusTab.page .sheet { padding-top:max(36px,calc(env(safe-area-inset-top) + 8px)); padding-left:max(var(--s4),env(safe-area-inset-left)); padding-right:max(var(--s4),env(safe-area-inset-right)) }
+.ft-goal div {flex-direction:column}
+.ft-goal div span:first-child {font-size:var(--t-md)}
+.ft-adjust {gap:12px}
+.ft-ruler {--mark-width:10px;position:relative;overflow:hidden;height:64px;flex:1;min-width:0;touch-action:pan-y;user-select:none;cursor:grab}
+.ft-ruler::before {content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid var(--ink)}
+.ft-marks {position:absolute;left:50%;top:12px;display:flex}
+.ft-marks i {position:relative;flex:0 0 var(--mark-width);min-width:0;padding-top:23px;text-align:center;font:normal 12px var(--font);color:var(--ink-3)}
+.ft-marks i::before {content:"";position:absolute;top:0;left:50%;width:1px;height:10px;background:var(--ink)} /* the minute lines take the theme ink (white in dark, black in light); every fifth is red */
+.ft-marks i.major::before {height:18px;width:2px;margin-left:-0.5px;background:var(--accent)} /* every 5 minutes in red, like a compass card */
+.ft-ruler:focus-visible {outline:2px solid var(--ink);outline-offset:-2px}
+.focus-form [hidden] {display:none!important}
+.focus-form select {background:var(--surface-2);color:var(--ink);min-height:44px}
+.ft-period,.ft-project-row {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ft-period button {width:44px;height:44px;background:none;border:0;color:var(--ink);font-size:24px}
+.ft-period button:disabled {opacity:.3}
+.ft-caption,.ft-days small {color:var(--ink-3);font-size:var(--t-xs)}
+.ft-bars {display:flex;align-items:end;gap:4px;overflow-x:auto;padding-bottom:6px}
+.ft-bar {flex:1;min-width:28px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:3px}
+.ft-bar i {display:block;width:65%;background:var(--ink);border-radius:3px 3px 0 0}
+.ft-bar small {font-size:10px}
+.ft-calendar.annual {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px 8px}
+.ft-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.ft-days button {min-height:34px;padding:0;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:3px}
+.ft-days button[data-level="1"] {background:color-mix(in srgb,var(--ink) 22%,var(--surface-2))}
+.ft-days button[data-level="2"] {background:color-mix(in srgb,var(--ink) 65%,var(--surface-2));color:var(--surface-2)}
+.ft-days button[data-level="3"] {background:var(--ink);color:var(--surface-2)}
+.ft-days button:focus-visible,.ft-days button:focus {outline:2px solid var(--ink);outline-offset:-2px}
+.annual .ft-days button {font-size:10px;min-height:24px}
+.ft-treemap {position:relative;aspect-ratio:2;margin:12px 0}
+.ft-tile {position:absolute;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px;background:var(--ink);color:var(--surface-2);border:1px solid var(--surface-2);font-size:var(--t-xs)}
+.ft-tile:nth-child(even) {background:color-mix(in srgb,var(--ink) 78%,var(--surface-2))}
+.ft-project-row {padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ft-project-row strong {white-space:nowrap}
+.ft-entries {margin:20px 0}
+.ft-entries summary {padding:12px 0;cursor:pointer}
+.ft-marks {will-change:transform}
+/* Flip the tape: a half turn out, the page redraws with the other side, and it turns back in. */
+.ft-tape-flip {cursor:pointer;touch-action:pan-y} /* sideways swipes stay with the page: they flip it */
+.v8-cassette.flipping {transition:transform .26s cubic-bezier(.4,0,1,1);transform:perspective(900px) rotateY(90deg)}
+.v8-cassette.flip-in {animation:tapein .32s cubic-bezier(0,0,.2,1)}
+@keyframes tapein {from {transform:perspective(900px) rotateY(-90deg)}}
+@media(prefers-reduced-motion:reduce){ .v8-cassette.flipping,.v8-cassette.flip-in {transition:none;animation:none;transform:none} }
+/* Sessions before a long break: a vertical wheel beside the ruler, the number at the arrow. */
+.ft-wheel {position:relative;width:48px;height:64px;overflow:hidden;border-left:1px solid var(--line);touch-action:none;user-select:none;cursor:grab;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.ft-wheel::before {content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);border:4px solid transparent;border-left:6px solid var(--ink-3)}
+.ft-wheel-list {position:absolute;left:0;right:0;bottom:calc(50% - 11px);display:flex;flex-direction:column-reverse;will-change:transform}
+.ft-wheel-list span {height:22px;line-height:22px;text-align:center;padding-left:8px;color:var(--ink-3);font-size:var(--t-sm)}
+.ft-wheel-list span.on {color:var(--ink)}
+.ft-wheel:focus-visible {outline:2px solid var(--ink);outline-offset:-2px}

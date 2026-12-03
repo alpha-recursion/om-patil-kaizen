@@ -1,0 +1,8 @@
+<resources>
+    <color name="focus_note_ink">#292622</color>
+    <color name="focus_note_secondary">#625C54</color>
+    <color name="focus_note_button">#38322C</color>
+    <color name="focus_note_button_ink">#FAF6EF</color>
+    <color name="focus_note_button_secondary">#E1DAD1</color>
+    <string name="focus_note_end">End session</string>
+</resources>

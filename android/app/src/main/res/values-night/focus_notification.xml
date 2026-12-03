@@ -1,0 +1,7 @@
+<resources>
+    <color name="focus_note_ink">#F2EDE5</color>
+    <color name="focus_note_secondary">#CCC3B8</color>
+    <color name="focus_note_button">#E4D9C9</color>
+    <color name="focus_note_button_ink">#302A24</color>
+    <color name="focus_note_button_secondary">#49423A</color>
+</resources>

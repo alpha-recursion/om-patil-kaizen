@@ -1,0 +1,24 @@
+Focus ticking sounds (src/focus/sounds.js, FocusSound.java), short clips cut from these recordings:
+
+clock-tick.wav, clock-tock.wav
+  "WWS Wallclockwithweightticking.ogg" by Work With Sounds / Technical Museum of Sweden
+  https://commons.wikimedia.org/wiki/File:WWS_Wallclockwithweightticking.ogg
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Changes: one tick and one tock cut out, faded at the ends, level raised.
+
+interstellar-tick.wav
+  "Tick2.ogg" by Marble Toast
+  https://commons.wikimedia.org/wiki/File:Tick2.ogg
+  Licence: CC0 1.0 (public domain dedication)
+  Changes: one tick cut out, faded at the end, level raised.
+
+cat-tick.wav
+  timer-tick.mp3 from FocusCat (github.com/builder-group/focuscat), originally
+  https://pixabay.com/sound-effects/film-special-effects-clock-ticking-down-376897/
+  Licence: Pixabay Content License (free to use, no credit needed)
+  Changes: mono, 22050 Hz, level raised to peak at -3 dB.
+
+fanfare.wav
+  timer-complete.mp3 from FocusCat (github.com/builder-group/focuscat), originally
+  https://pixabay.com/sound-effects/film-special-effects-success-fanfare-trumpets-6185/
+  Licence: Pixabay Content License. Changes: mono, 22050 Hz, peak at -1 dB.

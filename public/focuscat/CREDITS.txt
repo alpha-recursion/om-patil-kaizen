@@ -1,0 +1,4 @@
+Sounds from FocusCat by builder.group (https://github.com/builder-group/focuscat), copied 2026-11-27.
+
+audio/: Pixabay sounds, Pixabay Content License (see audio/README.md and audio/LICENSE there).
+Only the audio is used. FocusCat's cat artwork (AGPL-3.0) was removed on 2026-12-03.

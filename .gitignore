@@ -1,0 +1,5 @@
+node_modules/
+dist/
+
+# reference screenshots that show the user's own accounts
+design/oneplus-ref/

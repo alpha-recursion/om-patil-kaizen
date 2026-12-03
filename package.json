@@ -1,0 +1,30 @@
+{
+  "name": "kaizen",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "fetch-tiles": "node tools/fetch-tiles.mjs",
+    "build-places": "node tools/build-places.mjs",
+    "build-graph": "node tools/build-graph.mjs",
+    "build-india-places": "node tools/build-india-places.mjs",
+    "build-india-border": "node tools/build-india-border.mjs",
+    "build-foot": "node tools/build-foot.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.9",
+    "@capacitor/core": "7.6.9",
+    "@mapbox/vector-tile": "2.0.3",
+    "echarts": "6.1.0",
+    "leaflet": "^1.9.4",
+    "motion": "12.43.0",
+    "pbf": "4.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.9",
+    "vite": "5.4.10"
+  }
+}

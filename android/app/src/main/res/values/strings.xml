@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kaizen</string>
+    <string name="title_activity_main">Kaizen</string>
+    <string name="package_name">com.ompatil.cityexplorar</string>
+    <string name="custom_url_scheme">com.ompatil.cityexplorar</string>
+    <string name="shortcut_heart">Heart check</string>
+    <string name="focus_guard_description">While a focus runs, Kaizen shows its focus screen over the apps you chose to block. It only checks which app is in front, never what is on screen.</string>
+</resources>

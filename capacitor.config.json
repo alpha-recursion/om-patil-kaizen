@@ -1,0 +1,8 @@
+{
+  "appId": "com.ompatil.cityexplorar",
+  "appName": "Kaizen",
+  "webDir": "dist",
+  "android": {
+    "webContentsDebuggingEnabled": true
+  }
+}
