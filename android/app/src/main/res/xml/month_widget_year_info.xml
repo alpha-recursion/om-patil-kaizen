@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 5 x 2 and fixed: it can't be resized (MonthWidget.java, Year). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="320dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="5"
+    android:targetCellHeight="2"
+    android:maxResizeWidth="400dp"
+    android:maxResizeHeight="184dp"
+    android:resizeMode="none"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/month_widget"
+    android:previewImage="@drawable/month_widget_year_preview"
+    android:description="@string/year_widget_description"
+    android:widgetCategory="home_screen|keyguard" />

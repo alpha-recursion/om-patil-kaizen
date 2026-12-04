@@ -6,4 +6,6 @@
     <string name="custom_url_scheme">com.ompatil.cityexplorar</string>
     <string name="shortcut_heart">Heart check</string>
     <string name="focus_guard_description">While a focus runs, Kaizen shows its focus screen over the apps you chose to block. It only checks which app is in front, never what is on screen.</string>
+    <string name="month_widget_description">Good days this month, as on Home.</string>
+    <string name="year_widget_description">A year of good days from the day you started, with your streak.</string>
 </resources>

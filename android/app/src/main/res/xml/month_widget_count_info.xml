@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2 x 2 and fixed: it can't be resized (MonthWidget.java, Count). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:maxResizeWidth="184dp"
+    android:maxResizeHeight="184dp"
+    android:resizeMode="none"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/month_widget"
+    android:previewImage="@drawable/month_widget_count_preview"
+    android:description="@string/month_widget_description"
+    android:widgetCategory="home_screen|keyguard" />

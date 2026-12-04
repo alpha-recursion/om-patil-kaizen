@@ -21,6 +21,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RidePlugin.class); // GPS in the background, screen on, buzz: src/native.js
         registerPlugin(StepsPlugin.class); // all-day steps and the walking goal: src/fitness.js
         registerPlugin(FocusPlugin.class); // the focus timer's end alarms and Do Not Disturb: src/focus/native.js
+        registerPlugin(WidgetPlugin.class); // the month widget on the home screen: src/widget.js
         super.onCreate(savedInstanceState);
         screenRate(this, false);
         edgeToEdge();

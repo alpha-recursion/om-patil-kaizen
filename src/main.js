@@ -40,6 +40,7 @@ import { renderFocus, mmss, focusSettingsBack, focusMain, tickFocusPage, syncFoc
 import * as focusLog from './focus/log.js';
 import { muted as focusMuted } from './focus/sounds.js';
 import { renderHome, ask } from './homesheet.js';
+import { monthWidget, lockMonth, lockMonthOn } from './widget.js';
 import { initHomeArtwork } from './homeart.js';
 import { openCalendar, closeCalendar } from './calendar.js';
 import { refreshSleep, night, onTime, allNights } from './sleep.js';
@@ -291,6 +292,12 @@ function drawHome() {
   const lastName = new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'long' });
   const diff = goodNow - goodLast;
   const versus = !goodLast ? '' : diff > 0 ? ` · ${diff} more than ${lastName}` : diff < 0 ? '' : ` · as many as ${lastName}`;
+  const goodDays = (yy, mm) => Array.from({ length: new Date(yy, mm + 1, 0).getDate() }, (_, i) => i + 1).filter((d) => all[keyOf(yy, mm, d)]?.good);
+  // The year widget: good days counted from the first day anything was logged.
+  const dateOfKey = (k) => new Date(...k.split('-').map((v, i) => Number(v) - (i === 1 ? 1 : 0)));
+  const start = Object.keys(all).filter((k) => all[k].count > 0).sort()[0] ?? today;
+  const yearGood = Object.keys(all).filter((k) => all[k].good).map((k) => Math.round((dateOfKey(k) - dateOfKey(start)) / 864e5)).filter((o) => o >= 0 && o < 365).sort((a, b) => a - b);
+  monthWidget({ ym: keyOf(y, m, 1).slice(0, 7), good: goodDays(y, m), prevGood: goodDays(y, m - 1), start, yearGood });
   const focusWeek = weekK.reduce((t, k) => t + (focus[k] ?? 0), 0), walkWeek = weekK.reduce((t, k) => t + (walks[k]?.km ?? 0), 0);
   renderHome(document.getElementById('homeBody'), {
     overline: `${now.toLocaleDateString('en-IN', { weekday: 'long' })}${streak ? ` · ${streak}-day streak` : ''}`,
@@ -377,6 +384,7 @@ const fitness = new Fitness({
   onOpen: (what) => {
     if (what === 'today') openToday();
     if (what === 'focus') openTab('focus');
+    if (what === 'home') openTab('home'); // the month widget
     if (what === 'me') openTab('me');
     if (what === 'focus-start') { // the quick-settings tile: starts the clock too
       if (!focusTimer.started) focusTimer.start();
@@ -600,6 +608,10 @@ btnMotion.onclick = () => fitness.setMotionTest(!btnMotion.classList.contains('o
 document.getElementById('btnBackground').onclick = () => askBackground().then(showMotionTest);
 document.getElementById('btnRideBattery').onclick = () => fitness.askBattery();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !settingsEl.hidden) showMotionTest(); });
+// The month card on the lock screen (MonthWidget.java), with the switch showing whether it's on.
+const btnLock = document.getElementById('btnLockMonth');
+lockMonthOn().then((on) => { if (on == null) btnLock.closest('.row').hidden = true; else press(btnLock, on); });
+btnLock.onclick = () => lockMonth(!btnLock.classList.contains('on')).then((on) => press(btnLock, on));
 document.getElementById('btnMotionClear').onclick = () => fitness.clearMotionTest().then(showMotionTest);
 for (const b of tabButtons) b.onclick = () => openTab(b.dataset.tab);
 
