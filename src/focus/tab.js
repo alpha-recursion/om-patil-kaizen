@@ -3,7 +3,7 @@ import * as log from './log.js';
 import { readTasks, writeTasks } from './tasks.js';
 import { renderReport, exportCsv } from './report.js';
 import { ALARMS, alarmPreview, updateNotification } from './native.js';
-import { TICKS, tick, setVolume, play } from './sounds.js';
+import { TICKS, tick, setVolume, play, audible, muted, setMuted } from './sounds.js';
 import { withIcon } from '../icons.js';
 import cassette from './cassette.html?raw';
 import { windClick, prime } from './catsound.js';
@@ -525,7 +525,17 @@ export function renderFocus(body, o) {
   goalBar.max = timer.settings.goal;
   goalBar.setAttribute('aria-label', 'Daily focus goal');
   goal.append(line, goalBar);
-  top.append(goal, iconButton('clock','Focus history',()=>section('history')), iconButton('settings','Focus settings',()=>section('settings')));
+  top.append(goal);
+  if (audible()) {
+    const mute = iconButton(muted() ? 'soundOff' : 'sound', muted() ? 'Unmute focus sounds' : 'Mute focus sounds', () => {
+      feel('click');
+      setMuted(!muted());
+      syncFocusSound(timer);
+      redraw();
+    });
+    top.append(mute);
+  }
+  top.append(iconButton('clock','Focus history',()=>section('history')), iconButton('settings','Focus settings',()=>section('settings')));
   const tabs = h('div', 'ft-modes');
   for (const [mode, label] of Object.entries(modes)) {
     const b = button(label, () => { if (mode !== timer.mode) timer.setMode(mode); });

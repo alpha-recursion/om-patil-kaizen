@@ -26,9 +26,13 @@ export const TICKS = [['none', 'None'], ['cat', 'Cat tick'], ['clock', 'Clock'],
 export const tick = () => ({ slow: 'clock', fast: 'clock' })[mix.tick] ?? mix.tick ?? 'cat'; // slow/fast were the old names
 export const tickVolume = () => mix.tickVol ?? 0.5;
 const ticking = () => tick() !== 'none' && tickVolume() > 0 && info?.focus;
+// Something is picked to play (whether muted or not).
+export const audible = () => SOUNDS.some(([id]) => volume(id) > 0) || (tick() !== 'none' && tickVolume() > 0);
+// One-tap mute (the focus screen and its notification): silences everything, keeps the mix.
+export const muted = () => !!mix.muted;
 
 let ctx = null, master = null, playing = false;
-let info = null, nativeUntil = 0; // { until, title } of the period playing (phone)
+let info = null, nativeUntil = 0, wanted = false; // { until, title } of the period playing (phone)
 const gains = {};
 let chimeTimer = 0, crackleTimer = 0;
 
@@ -164,11 +168,12 @@ export function play(on, i) {
   const active = on;
   const was = info?.focus;
   info = i ?? info;
+  wanted = on;
   const any = SOUNDS.some(([id]) => volume(id) > 0) || ticking();
-  on = on && any;
+  on = on && any && !mix.muted;
   if (inApp) {
     if (on && (!playing || info.until !== nativeUntil || info.focus !== was)) soundStart(mixNow(), (nativeUntil = info.until), info.title);
-    else if (!on && playing) soundStop(active);
+    else if (!on && playing) soundStop(active && !mix.muted); // muted: keep the mix for an unmute from the notification
     playing = on;
     return;
   }
@@ -194,6 +199,12 @@ export function play(on, i) {
   master.gain.setValueAtTime(master.gain.value, now);
   master.gain.linearRampToValueAtTime(on ? 1 : 0, now + (on ? 2 : 1));
   if (!on) setTimeout(() => { if (!playing) ctx.suspend(); }, 1100); // a silent context still costs battery
+}
+
+export function setMuted(m) {
+  mix.muted = m;
+  try { localStorage.setItem(KEY, JSON.stringify(mix)); } catch {}
+  play(wanted);
 }
 
 // id: one of SOUNDS, or 'tick' ('none' | 'cat' | 'clock' | 'interstellar') or 'tickVol'.

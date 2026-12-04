@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The focus notification, one compact row in the phone's own notification colours and text
+     styles: the mini cassette (reels turn while the timer runs), the session and its clock, then
+     mute, pause or resume, and end. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical">
+    <FrameLayout android:layout_width="51dp" android:layout_height="32dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_shell" />
+        <ImageView android:id="@+id/focus_note_label" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_label" />
+        <ViewFlipper android:id="@+id/focus_note_reels" android:layout_width="match_parent" android:layout_height="match_parent" android:autoStart="true" android:flipInterval="110">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_reels_0" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_reels_1" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_reels_2" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_reels_3" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_reels_4" />
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_reels_5" />
+        </ViewFlipper>
+        <ImageView android:id="@+id/focus_note_reels_still" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/cassette_reels_0" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:orientation="vertical">
+        <TextView android:id="@+id/focus_note_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Chronometer android:id="@+id/focus_note_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Compat.Notification.Info" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/focus_note_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Compat.Notification.Info" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/focus_note_status" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:maxLines="1" android:ellipsize="end" android:textAppearance="@style/TextAppearance.Compat.Notification.Info" android:alpha="0.7" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@+id/focus_note_mute" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="2dp" android:padding="10dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:tint="#FFFFFFFF" android:src="@drawable/ic_sound_on" android:contentDescription="Mute" />
+    <ImageView android:id="@+id/focus_note_toggle" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="2dp" android:padding="10dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:tint="#FFFFFFFF" android:src="@drawable/ic_note_pause" android:contentDescription="Pause" />
+    <ImageView android:id="@+id/focus_note_end" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="2dp" android:padding="10dp" android:background="?android:attr/selectableItemBackgroundBorderless" android:tint="#FFFFFFFF" android:src="@drawable/ic_note_stop" android:contentDescription="End" />
+</LinearLayout>

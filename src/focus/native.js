@@ -26,7 +26,7 @@ export function updateNotification(timer) {
     sessionId: timer.notificationSessionId, started: timer.started, until: timer.endsAt ?? 0,
     full: timer.s.full, left: timer.remaining, flow: timer.flowing, mode: timer.mode,
     title: timer.task || (timer.mode === 'focus' ? 'Focus time' : timer.mode === 'short' ? 'Short break' : 'Long break'),
-    soundLabel: audible.length ? audible.join(' + ') : 'Quiet focus',
+    soundLabel: audible.length ? audible.join(' + ') : 'Quiet focus', muted: !!mix.muted,
     dnd: timer.mode === 'focus' && timer.settings.dnd, guard: timer.mode === 'focus' && timer.settings.guard,
     volumes: [...soundNames.map(([key]) => mix[key] ?? 0), ...['clock', 'interstellar', 'cat'].map(k => timer.mode === 'focus' && tickKind === k ? mix.tickVol ?? 0.5 : 0)],
   } }).catch(() => {});

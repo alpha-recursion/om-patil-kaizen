@@ -1,9 +1,8 @@
 # Kaizen
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="32%" alt="Home: daily habits and streak">
-  <img src="docs/screenshots/focus.png" width="32%" alt="Focus: cassette timer">
-  <img src="docs/screenshots/map.png" width="32%" alt="Offline map of Pune with a ride">
+  <img src="docs/screenshots/home.png" width="40%" alt="Home: daily habits and streak">
+  <img src="docs/screenshots/focus.png" width="40%" alt="Focus: cassette timer">
 </p>
 
 A personal habit app for Android: walks and rides on an offline map of Pune, sleep, a camera

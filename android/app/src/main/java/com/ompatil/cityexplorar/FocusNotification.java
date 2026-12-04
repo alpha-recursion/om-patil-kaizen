@@ -107,23 +107,35 @@ public class FocusNotification extends BroadcastReceiver {
             .setSilent(true).setOnlyAlertOnce(true).setShowWhen(false)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS).setPriority(NotificationCompat.PRIORITY_LOW)
             .setStyle(new NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(layout(c, s, false)).setCustomBigContentView(layout(c, s, true));
+            .setCustomContentView(layout(c, s)); // compact only: no taller expanded view
         if (running) b.setTimeoutAfter(Math.max(1, s.optLong("until") - System.currentTimeMillis()));
         return b.build();
     }
     private static String status(JSONObject s) {
-        String mode = s.optString("mode", "focus");
-        String label = "focus".equals(mode) ? (s.optBoolean("flow") ? "Flow" : "Focus") : "Break";
-        return s.optLong("until") == 0 ? label + " paused" : label + " · " + s.optString("soundLabel", "Quiet focus");
+        if (s.optLong("until") == 0) return "Paused";
+        return s.optBoolean("muted") && audible(s) ? "Muted" : s.optString("soundLabel", "Quiet focus");
     }
-    private static RemoteViews layout(Context c, JSONObject s, boolean expanded) {
-        RemoteViews v = new RemoteViews(c.getPackageName(), expanded ? R.layout.focus_notification_expanded : R.layout.focus_notification_compact);
+    // Something to mute: the mix the page sent has a sound turned up.
+    private static boolean audible(JSONObject s) {
+        JSONArray mix = s.optJSONArray("volumes");
+        for (int n = 0; mix != null && n < mix.length(); n++) if (mix.optDouble(n, 0) > 0) return true;
+        return false;
+    }
+    // The cassette's label colour per mode, as on the focus screen (src/focus/tab.js TAPE).
+    private static int labelColour(String mode) {
+        return "short".equals(mode) ? 0xFF2B2B2B : "long".equals(mode) ? 0xFF26406E : 0xFFDC0010;
+    }
+    private static RemoteViews layout(Context c, JSONObject s) {
+        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.focus_notification);
         v.setTextViewText(R.id.focus_note_title, s.optString("title", "Focus"));
         v.setTextViewText(R.id.focus_note_status, status(s));
         long until = s.optLong("until"), full = s.optLong("full", 1500000);
         long left = until > 0 ? Math.max(0, until - System.currentTimeMillis()) : s.optLong("left", full);
         long display = s.optBoolean("flow") ? Math.max(0, full - left) : left;
         boolean live = until > 0 && (s.optBoolean("flow") || Build.VERSION.SDK_INT >= 24);
+        v.setInt(R.id.focus_note_label, "setColorFilter", labelColour(s.optString("mode", "focus")));
+        v.setViewVisibility(R.id.focus_note_reels, until > 0 ? View.VISIBLE : View.GONE); // the reels turn only while running
+        v.setViewVisibility(R.id.focus_note_reels_still, until > 0 ? View.GONE : View.VISIBLE);
         v.setViewVisibility(R.id.focus_note_clock, live ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.focus_note_time, live ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.focus_note_time, String.format(java.util.Locale.getDefault(), "%d:%02d", (display + 999) / 60000, ((display + 999) / 1000) % 60));
@@ -133,12 +145,15 @@ public class FocusNotification extends BroadcastReceiver {
             v.setChronometer(R.id.focus_note_clock, base, null, true);
             if (Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.focus_note_clock, !s.optBoolean("flow"));
         }
-        if (expanded) {
-            v.setTextViewText(R.id.focus_note_caption, until == 0 ? "Ready when you are" : !live ? "Ends at" : s.optBoolean("flow") ? "Time focused" : "Time remaining");
-            v.setTextViewText(R.id.focus_note_toggle, until > 0 ? "Pause" : "Resume");
-            v.setOnClickPendingIntent(R.id.focus_note_toggle, action(c, s, until > 0 ? "pause" : "resume"));
-            v.setOnClickPendingIntent(R.id.focus_note_end, action(c, s, "end"));
-        }
+        boolean mute = s.optBoolean("muted");
+        v.setViewVisibility(R.id.focus_note_mute, audible(s) ? View.VISIBLE : View.GONE);
+        v.setImageViewResource(R.id.focus_note_mute, mute ? R.drawable.ic_sound_off : R.drawable.ic_sound_on);
+        v.setContentDescription(R.id.focus_note_mute, mute ? "Unmute" : "Mute");
+        v.setOnClickPendingIntent(R.id.focus_note_mute, action(c, s, mute ? "unmute" : "mute"));
+        v.setImageViewResource(R.id.focus_note_toggle, until > 0 ? R.drawable.ic_note_pause : R.drawable.ic_note_play);
+        v.setContentDescription(R.id.focus_note_toggle, until > 0 ? "Pause" : "Resume");
+        v.setOnClickPendingIntent(R.id.focus_note_toggle, action(c, s, until > 0 ? "pause" : "resume"));
+        v.setOnClickPendingIntent(R.id.focus_note_end, action(c, s, "end"));
         return v;
     }
     private static PendingIntent action(Context c, JSONObject s, String action) {
@@ -147,6 +162,13 @@ public class FocusNotification extends BroadcastReceiver {
             .putExtra("sessionId", s.optString("sessionId"));
         return PendingIntent.getBroadcast(c, 70, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
+    private static void playMix(Context c, JSONObject s) {
+        if (s.optBoolean("muted")) return;
+        float[] v = volumes(c);
+        boolean audible = false;
+        for (float volume : v) audible |= volume > 0;
+        if (audible) FocusSound.start(c, v, s.optLong("until"), s.optString("title"));
+    }
     @Override public void onReceive(Context c, Intent i) { act(c, i); }
     private static synchronized void act(Context c, Intent i) {
         JSONObject s = read(c, "state");
@@ -154,9 +176,12 @@ public class FocusNotification extends BroadcastReceiver {
         long now = System.currentTimeMillis(), until = s.optLong("until");
         if (!s.optBoolean("started") || !s.optString("sessionId").equals(i.getStringExtra("sessionId"))) return;
         if (until > 0 && until <= now) { refresh(c); return; }
-        if (!("pause".equals(type) && until > 0 || "resume".equals(type) && until == 0 || "end".equals(type))) return;
+        boolean mute = "mute".equals(type);
+        if (!("pause".equals(type) && until > 0 || "resume".equals(type) && until == 0 || "end".equals(type) || mute || "unmute".equals(type))) return;
         try {
-            if ("pause".equals(type)) {
+            if (mute || "unmute".equals(type)) {
+                s.put("muted", mute);
+            } else if ("pause".equals(type)) {
                 s.put("left", until - now).put("until", 0).put("pausedAt", now);
             } else if ("resume".equals(type)) {
                 s.put("until", now + s.optLong("left"));
@@ -167,6 +192,12 @@ public class FocusNotification extends BroadcastReceiver {
             if (source == null) source = java.util.UUID.randomUUID().toString();
             list.put(new JSONObject().put("id", id).put("source", source).put("type", type).put("at", now).put("sessionId", s.optString("sessionId")));
             prefs(c).edit().putString("state", s.toString()).putString("actions", list.toString()).putLong("sequence", id).putString("source", source).commit();
+            if (mute || "unmute".equals(type)) {
+                if (mute) FocusSound.stop(c);
+                else if (until > 0) playMix(c, s);
+                refresh(c);
+                return;
+            }
             Focus.cancelAlarms(c);
             Focus.clearNote(c);
             boolean running = "resume".equals(type);
@@ -181,10 +212,7 @@ public class FocusNotification extends BroadcastReceiver {
                     Focus.schedule(c, n, a.getLong("at"), a.optString("title"), a.optString("text"), a.optBoolean("dndOff"));
                 }
                 rememberAlarms(c, alarms);
-                float[] v = volumes(c);
-                boolean audible = false;
-                for (float volume : v) audible |= volume > 0;
-                if (audible) FocusSound.start(c, v, s.optLong("until"), s.optString("title"));
+                playMix(c, s);
             } else FocusSound.stop(c);
             refresh(c);
         } catch (org.json.JSONException e) { android.util.Log.e("FocusNotification", "Invalid session", e); }

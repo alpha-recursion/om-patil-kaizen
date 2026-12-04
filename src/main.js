@@ -38,6 +38,7 @@ import { initTheme } from './theme.js';
 import { Timer } from './focus/timer.js';
 import { renderFocus, mmss, focusSettingsBack, focusMain, tickFocusPage, syncFocusSound } from './focus/tab.js';
 import * as focusLog from './focus/log.js';
+import { muted as focusMuted } from './focus/sounds.js';
 import { renderHome, ask } from './homesheet.js';
 import { initHomeArtwork } from './homeart.js';
 import { openCalendar, closeCalendar } from './calendar.js';
@@ -484,11 +485,11 @@ async function focusCycle() {
   if (focusCycleBusy) return;
   focusCycleBusy = true;
   try {
-    const before = JSON.stringify(focusTimer.s), wasReady = focusReady;
+    const before = JSON.stringify(focusTimer.s) + focusMuted(), wasReady = focusReady;
     if (!await focusPhone.reconcile(focusTimer)) return;
     focusReady = true;
     focusTimer.tick();
-    if (!wasReady || before !== JSON.stringify(focusTimer.s)) {
+    if (!wasReady || before !== JSON.stringify(focusTimer.s) + focusMuted()) {
       focusPhone.sync(focusTimer);
       syncFocusSound(focusTimer);
     }

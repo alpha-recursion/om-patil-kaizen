@@ -6,6 +6,7 @@
 // break is a fifth of it. A focus may be paused only so many times (settings.pauses; null: any).
 import * as log from './log.js';
 import { readTasks } from './tasks.js';
+import { setMuted } from './sounds.js';
 
 const SETTINGS_KEY = 'cityexplorar:focus', STATE_KEY = 'cityexplorar:focustimer';
 export const DEFAULTS = { focus: 25, short: 5, long: 15, longEvery: 4, autoBreak: true, autoFocus: false, dnd: true, pauses: 2, flow: false, walkBreaks: true, walkSteps: 300, guard: false,
@@ -76,6 +77,7 @@ export class Timer {
       for (const action of actions) {
         const source = action.source ?? '';
         if (source === acknowledged.source && action.id <= acknowledged.id) continue;
+        if (action.type === 'mute' || action.type === 'unmute') setMuted(action.type === 'mute');
         this.now = () => action.at;
         this.tick();
         if (this.notificationSessionId === action.sessionId) {
